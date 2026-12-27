@@ -1,9 +1,8 @@
-﻿FROM eclipse-temurin:21-jdk AS build
+﻿FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
-COPY backend/.mvn .mvn
-COPY backend/mvnw backend/pom.xml ./
-COPY backend/src src
-RUN chmod +x mvnw && ./mvnw -DskipTests package
+COPY backend/pom.xml .
+COPY backend/src ./src
+RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
