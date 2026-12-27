@@ -1,10 +1,12 @@
-﻿# Krikbuzz Live - Architecture
+﻿# Krikbuzz Live – Architecture
 
 ## System Overview
 
 Krikbuzz Live uses a React frontend and a Java Spring Boot backend.
 
-`	ext
+## System Architecture
+
+```text
 User Browser
     |
     v
@@ -31,8 +33,27 @@ H2 Database
 
 Spring Boot Backend
     |
+    | WebSocket
     v
-WebSocket
+React Frontend
     |
     v
-Live Frontend Updates
+Live Score Updates
+```
+
+## Technology Stack
+
+- Frontend: React, Vite, JavaScript, CSS
+- Backend: Java 21, Spring Boot
+- Security: Spring Security, JWT
+- Database: H2 (in-memory development database)
+- Data Access: Spring Data JPA
+- Real-time Communication: WebSocket
+- Build Tool: Maven
+
+## Important Notes
+
+- H2 currently uses in-memory storage.
+- Ask the Match uses rule-based responses based on stored match data.
+- Chat moderation uses keyword-based checks.
+- Persistent database configuration is required for production deployment.
