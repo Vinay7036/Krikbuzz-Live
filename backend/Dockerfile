@@ -2,7 +2,7 @@
 WORKDIR /app
 COPY backend/pom.xml .
 COPY backend/src ./src
-RUN mvn -B -DskipTests package
+RUN mvn -B -e -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
